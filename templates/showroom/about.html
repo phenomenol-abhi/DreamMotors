@@ -1,0 +1,99 @@
+{% extends "showroom/base.html" %}
+
+{% block title %}About DreamMotors{% endblock %}
+{% block meta_description %}Learn about DreamMotors, our mission, and how we help riders buy trusted second-hand bikes.{% endblock %}
+
+{% block content %}
+<section class="pt-24 pb-20">
+  <div class="max-w-7xl mx-auto px-6 py-20">
+    <div class="max-w-3xl mx-auto text-center">
+      <span class="text-sm font-semibold text-brand uppercase tracking-widest reveal">Our Story</span>
+      <h1 class="font-heading text-4xl md:text-6xl font-extrabold text-gray-900 mt-4 reveal" style="transition-delay:0.1s">
+        About <span class="gradient-text">DreamMotors</span>
+      </h1>
+      <p class="text-lg text-gray-500 mt-6 leading-relaxed reveal" style="transition-delay:0.2s">
+        DreamMotors is built for riders who want a better used-bike buying experience. We focus on clear listings, fair pricing, and a smoother path from discovery to delivery.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="relative py-20 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand to-brand-light"></div>
+  <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 50%, transparent 20%, rgba(0,0,0,0.15))"></div>
+  <div class="max-w-7xl mx-auto px-6 relative grid grid-cols-2 md:grid-cols-4 gap-8">
+    <div class="text-center reveal">
+      <div class="font-heading text-4xl md:text-5xl font-extrabold text-white">{{ inventory_count }}</div>
+      <div class="text-sm text-white/60 mt-2 font-medium">Live Listings</div>
+    </div>
+    <div class="text-center reveal" style="transition-delay:0.1s">
+      <div class="font-heading text-4xl md:text-5xl font-extrabold text-white">{{ featured_count }}</div>
+      <div class="text-sm text-white/60 mt-2 font-medium">Featured Bikes</div>
+    </div>
+    <div class="text-center reveal" style="transition-delay:0.2s">
+      <div class="font-heading text-4xl md:text-5xl font-extrabold text-white">100%</div>
+      <div class="text-sm text-white/60 mt-2 font-medium">Admin-controlled content</div>
+    </div>
+    <div class="text-center reveal" style="transition-delay:0.3s">
+      <div class="font-heading text-4xl md:text-5xl font-extrabold text-white">6 mo.</div>
+      <div class="text-sm text-white/60 mt-2 font-medium">Warranty Support</div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
+    <div class="reveal-left p-10 rounded-2xl border border-gray-200 bg-white hover:shadow-xl hover:shadow-brand/5 transition-all duration-500 group">
+      <div class="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-brand-bg text-brand mb-5 transition-transform duration-300 group-hover:scale-110">
+        <i data-lucide="target" class="w-7 h-7"></i>
+      </div>
+      <h2 class="font-heading text-2xl font-extrabold text-gray-900">Our Mission</h2>
+      <p class="text-gray-500 mt-4 leading-relaxed">
+        To make second-hand bike buying feel as organized and trustworthy as a modern product showroom, with each listing carrying the important details buyers actually need.
+      </p>
+    </div>
+    <div class="reveal-right p-10 rounded-2xl border border-gray-200 bg-white hover:shadow-xl hover:shadow-orange-300/5 transition-all duration-500 group">
+      <div class="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-orange-50 text-orange-500 mb-5 transition-transform duration-300 group-hover:scale-110">
+        <i data-lucide="eye" class="w-7 h-7"></i>
+      </div>
+      <h2 class="font-heading text-2xl font-extrabold text-gray-900">Our Vision</h2>
+      <p class="text-gray-500 mt-4 leading-relaxed">
+        To give local dealerships a clean digital storefront where the admin team can keep listings fresh without needing a developer for day-to-day inventory updates.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 bg-gray-50/60">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <span class="text-sm font-semibold text-brand uppercase tracking-widest">Admin Workflow</span>
+      <h2 class="font-heading text-4xl font-extrabold text-gray-900 mt-3">Built for Easy Updates</h2>
+      <p class="text-gray-500 mt-3 max-w-2xl mx-auto">The Django admin now manages the inventory behind this site, including price, km driven, year, category, owner count, description, and featured visibility.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="reveal p-8 rounded-2xl bg-white border border-gray-200 text-center hover:shadow-xl hover:shadow-brand/5 transition-all duration-500 group glow-border">
+        <div class="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-brand-bg text-brand mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+          <i data-lucide="plus-square" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-gray-900">Create Listings</h3>
+        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Add a new bike in admin with brand, title, price, km driven, and the rest of the sales information.</p>
+      </div>
+      <div class="reveal p-8 rounded-2xl bg-white border border-gray-200 text-center hover:shadow-xl hover:shadow-brand/5 transition-all duration-500 group glow-border" style="transition-delay:0.15s">
+        <div class="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-brand-bg text-brand mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+          <i data-lucide="star" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-gray-900">Feature Bikes</h3>
+        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Promote selected inventory on the homepage by toggling the featured switch.</p>
+      </div>
+      <div class="reveal p-8 rounded-2xl bg-white border border-gray-200 text-center hover:shadow-xl hover:shadow-brand/5 transition-all duration-500 group glow-border" style="transition-delay:0.3s">
+        <div class="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-brand-bg text-brand mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+          <i data-lucide="eye" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-gray-900">Publish or Hide</h3>
+        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Use the published flag to control whether a bike is visible on the public website.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

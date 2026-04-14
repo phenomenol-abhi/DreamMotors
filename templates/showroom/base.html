@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DreamMotors{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}DreamMotors sells verified second-hand bikes with transparent pricing and dealer-backed support.{% endblock %}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            heading: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: { DEFAULT: '#e8562a', light: '#ff7a4d', dark: '#c44520', bg: '#fff4f0' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="{% static 'showroom/css/site.css' %}">
+</head>
+<body>
+  <nav class="fixed top-0 left-0 right-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+      <a href="{% url 'showroom:home' %}" class="flex items-center gap-2.5 font-heading text-xl font-extrabold text-gray-900 group">
+        <i data-lucide="flame" class="w-6 h-6 text-brand transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12"></i>
+        <span><span class="gradient-text">Dream</span>Motors</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="{% url 'showroom:home' %}" class="text-sm font-medium relative {% if page_name == 'home' %}text-brand nav-active{% else %}text-gray-500 hover:text-brand{% endif %}">Home</a>
+        <a href="{% url 'showroom:collection' %}" class="text-sm font-medium relative {% if page_name == 'collection' %}text-brand nav-active{% else %}text-gray-500 hover:text-brand{% endif %}">Collection</a>
+        <a href="{% url 'showroom:about' %}" class="text-sm font-medium relative {% if page_name == 'about' %}text-brand nav-active{% else %}text-gray-500 hover:text-brand{% endif %}">About</a>
+        <a href="{% url 'showroom:collection' %}" class="px-6 py-2.5 rounded-full bg-brand text-white text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-brand/25 hover:scale-105 active:scale-95">Browse Bikes</a>
+      </div>
+      <button id="menu-toggle" class="md:hidden p-2 text-gray-900">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden overflow-hidden glass border-t border-gray-200/50">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
+        <a href="{% url 'showroom:home' %}" class="text-sm font-medium py-2 {% if page_name == 'home' %}text-brand{% else %}text-gray-500{% endif %}">Home</a>
+        <a href="{% url 'showroom:collection' %}" class="text-sm font-medium py-2 {% if page_name == 'collection' %}text-brand{% else %}text-gray-500{% endif %}">Collection</a>
+        <a href="{% url 'showroom:about' %}" class="text-sm font-medium py-2 {% if page_name == 'about' %}text-brand{% else %}text-gray-500{% endif %}">About</a>
+        <a href="{% url 'showroom:collection' %}" class="px-5 py-2.5 rounded-full bg-brand text-white text-sm font-semibold text-center">Browse Bikes</a>
+      </div>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer class="bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5 font-heading text-xl font-extrabold">
+            <i data-lucide="flame" class="w-6 h-6 text-brand"></i>
+            <span>DreamMotors</span>
+          </div>
+          <p class="text-sm opacity-60 leading-relaxed">Your trusted marketplace for quality second-hand bikes. Verified listings, transparent pricing, and help from first enquiry to handover.</p>
+          <div class="flex gap-3 pt-2">
+            <a href="https://www.instagram.com/Dream__motors" target="_blank" rel="noreferrer" class="p-2 rounded-full bg-white/10 hover:bg-brand/30 hover:text-brand transition-all duration-200"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="mailto:dreammotors.pryg@gmail.com" class="p-2 rounded-full bg-white/10 hover:bg-brand/30 hover:text-brand transition-all duration-200"><i data-lucide="mail" class="w-4 h-4"></i></a>
+            <a href="tel:8299199600" class="p-2 rounded-full bg-white/10 hover:bg-brand/30 hover:text-brand transition-all duration-200"><i data-lucide="phone" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-heading font-semibold mb-5 text-sm uppercase tracking-wider opacity-80">Quick Links</h4>
+          <div class="flex flex-col gap-2.5 text-sm opacity-60">
+            <a href="{% url 'showroom:home' %}" class="hover:opacity-100 hover:text-brand transition-all">Home</a>
+            <a href="{% url 'showroom:collection' %}" class="hover:opacity-100 hover:text-brand transition-all">Collection</a>
+            <a href="{% url 'showroom:about' %}" class="hover:opacity-100 hover:text-brand transition-all">About Us</a>
+            <a href="/admin/" class="hover:opacity-100 hover:text-brand transition-all">Admin Panel</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-heading font-semibold mb-5 text-sm uppercase tracking-wider opacity-80">Services</h4>
+          <div class="flex flex-col gap-2.5 text-sm opacity-60">
+            <span>Verified Used Bikes</span>
+            <span>Exchange Support</span>
+            <span>RC Transfer Help</span>
+            <span>Finance Assistance</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-heading font-semibold mb-5 text-sm uppercase tracking-wider opacity-80">Contact</h4>
+          <div class="flex flex-col gap-3 text-sm opacity-60">
+            <a href="tel:8299199600" class="flex items-center gap-2.5 hover:opacity-100 hover:text-brand transition-all"><i data-lucide="phone" class="w-4 h-4 text-brand"></i> 8299199600</a>
+            <a href="mailto:dreammotors.pryg@gmail.com" class="flex items-center gap-2.5 hover:opacity-100 hover:text-brand transition-all"><i data-lucide="mail" class="w-4 h-4 text-brand"></i> dreammotors.pryg@gmail.com</a>
+            <span class="flex items-center gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-brand"></i> Jhalwa, beside IIIT gate no. 4, Prayagraj</span>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 mt-10 pt-8 text-center text-sm opacity-40">Copyright 2026 DreamMotors. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    }
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    const revealItems = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .slide-left, .slide-right');
+    if ('IntersectionObserver' in window && revealItems.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>

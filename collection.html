@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection — DreamMotors</title>
+  <meta name="description" content="Browse our curated collection of quality pre-owned motorcycles. Filter by category, price, and search for your perfect ride." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            heading: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: { DEFAULT: '#e8562a', light: '#ff7a4d', dark: '#c44520', bg: '#fff4f0' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #ffffff; color: #111827; }
+    .gradient-text {
+      background: linear-gradient(135deg, #e8562a, #ff7a4d, #ffaa80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(229,231,235,0.5);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .card-lift { transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s ease; }
+    .card-lift:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(232,86,42,0.15); }
+    .img-zoom { transition: transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .group:hover .img-zoom { transform: scale(1.1); }
+    .nav-active { color: #e8562a; }
+    .nav-active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0; right: 0;
+      height: 2px;
+      background: #e8562a;
+      border-radius: 9999px;
+    }
+    .filter-btn { transition: all 0.3s ease; }
+    .filter-btn.active {
+      background: #e8562a;
+      color: #ffffff;
+      box-shadow: 0 4px 14px -3px rgba(232,86,42,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2.5 font-['Outfit'] text-xl font-extrabold text-gray-900 group">
+        <i data-lucide="flame" class="w-6 h-6 text-brand transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12"></i>
+        <span><span class="gradient-text">Dream</span>Motors</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-sm font-medium text-gray-500 hover:text-brand transition-colors relative">Home</a>
+        <a href="collection.html" class="text-sm font-medium text-brand relative nav-active">Collection</a>
+        <a href="about.html" class="text-sm font-medium text-gray-500 hover:text-brand transition-colors relative">About</a>
+        <a href="collection.html" class="px-6 py-2.5 rounded-full bg-brand text-white text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-brand/25 hover:scale-105 active:scale-95">Browse Bikes</a>
+      </div>
+      <button id="menu-toggle" class="md:hidden p-2 text-gray-900">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden overflow-hidden glass border-t border-gray-200/50">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
+        <a href="index.html" class="text-sm font-medium py-2 text-gray-500">Home</a>
+        <a href="collection.html" class="text-sm font-medium py-2 text-brand">Collection</a>
+        <a href="about.html" class="text-sm font-medium py-2 text-gray-500">About</a>
+        <a href="collection.html" class="px-5 py-2.5 rounded-full bg-brand text-white text-sm font-semibold text-center">Browse Bikes</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="pt-24 pb-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="reveal">
+        <span class="text-sm font-semibold text-brand uppercase tracking-widest">Browse</span>
+        <h1 class="font-['Outfit'] text-4xl md:text-5xl font-extrabold text-gray-900 mt-2">Our Collection</h1>
+        <p class="text-gray-500 mt-2 text-lg">Find your perfect ride from our curated inventory</p>
+      </div>
+
+      <div class="mt-8 space-y-4 reveal" style="transition-delay:0.1s">
+        <div class="relative max-w-md">
+          <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+          <input type="text" id="search-input" placeholder="Search bikes..." class="w-full pl-11 pr-4 py-3 rounded-full border border-gray-200 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all" />
+        </div>
+        <div class="flex flex-wrap gap-3 items-center">
+          <div id="category-filters" class="flex flex-wrap gap-2"></div>
+          <select id="price-filter" class="px-4 py-2 rounded-full border border-gray-200 bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand/30 cursor-pointer">
+            <option value="0">All Prices</option>
+            <option value="1">Under $3,000</option>
+            <option value="2">$3,000 – $6,000</option>
+            <option value="3">$6,000 – $10,000</option>
+            <option value="4">Over $10,000</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="results-count" class="mt-6 text-sm text-gray-500"></div>
+      <div id="bikes-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <div id="empty-state" class="hidden text-center py-20">
+        <p class="text-2xl font-['Outfit'] font-bold text-gray-400">No bikes found</p>
+        <p class="text-gray-400 mt-2">Try adjusting your filters</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5 font-['Outfit'] text-xl font-extrabold">
+            <i data-lucide="flame" class="w-6 h-6 text-brand"></i>
+            <span>DreamMotors</span>
+          </div>
+          <p class="text-sm opacity-60 leading-relaxed">Your trusted marketplace for quality second-hand bikes. Ride the dream, own the road.</p>
+          <div class="flex gap-3 pt-2">
+            <a href="https://www.instagram.com/Dream__motors" target="_blank" class="p-2 rounded-full bg-white/10 hover:bg-brand/30 hover:text-brand transition-all duration-200"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="p-2 rounded-full bg-white/10 hover:bg-brand/30 hover:text-brand transition-all duration-200"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+            <a href="#" class="p-2 rounded-full bg-white/10 hover:bg-brand/30 hover:text-brand transition-all duration-200"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-['Outfit'] font-semibold mb-5 text-sm uppercase tracking-wider opacity-80">Quick Links</h4>
+          <div class="flex flex-col gap-2.5 text-sm opacity-60">
+            <a href="index.html" class="hover:opacity-100 hover:text-brand transition-all">Home</a>
+            <a href="collection.html" class="hover:opacity-100 hover:text-brand transition-all">Collection</a>
+            <a href="about.html" class="hover:opacity-100 hover:text-brand transition-all">About Us</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-['Outfit'] font-semibold mb-5 text-sm uppercase tracking-wider opacity-80">Bike Types</h4>
+          <div class="flex flex-col gap-2.5 text-sm opacity-60">
+            <span>Sport Bikes</span><span>Cruisers</span><span>Adventure</span><span>Cafe Racers</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-['Outfit'] font-semibold mb-5 text-sm uppercase tracking-wider opacity-80">Contact</h4>
+          <div class="flex flex-col gap-3 text-sm opacity-60">
+            <a href="tel:8299199600" class="flex items-center gap-2.5 hover:opacity-100 hover:text-brand transition-all"><i data-lucide="phone" class="w-4 h-4 text-brand"></i> 8299199600</a>
+            <a href="mailto:Dreammotors.pryg@gmail.com" class="flex items-center gap-2.5 hover:opacity-100 hover:text-brand transition-all"><i data-lucide="mail" class="w-4 h-4 text-brand"></i> Dreammotors.pryg@gmail.com</a>
+            <span class="flex items-center gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-brand"></i> Jhalwa, IIIT beside gate no. 4</span>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 mt-10 pt-8 text-center text-sm opacity-40">© 2026 DreamMotors. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const bikes = [
+      { id:"1", name:"Touring Sport 600", price:7800, desc:"Sleek black sport touring motorcycle. Ideal for long rides and daily commuting with excellent fuel efficiency and comfortable ergonomics.", image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80", category:"sport", year:2020, mileage:"15,200 km", engine:"600cc Twin" },
+      { id:"2", name:"Blaze RR 400", price:5500, desc:"Aggressive red sport bike built for speed and agility. Lightweight chassis, race-tuned suspension, and head-turning looks.", image:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80", category:"sport", year:2021, mileage:"9,800 km", engine:"400cc Single" },
+      { id:"3", name:"Midnight Cruiser 800", price:9200, desc:"Classic blue cruiser with a low-slung stance and a throaty V-twin rumble. Perfect for weekend highway rides.", image:"https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=800&q=80", category:"cruiser", year:2019, mileage:"22,400 km", engine:"800cc V-Twin" },
+      { id:"4", name:"Trailmaster ADV 650", price:8900, desc:"White adventure tourer ready for any terrain. Comes with panniers, crash bars, and long-travel suspension.", image:"https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=800&q=80", category:"adventure", year:2022, mileage:"11,000 km", engine:"650cc P.Twin" },
+      { id:"5", name:"Street Fury 250", price:3200, desc:"Bold orange naked street fighter with aggressive styling. Nimble in traffic, fun on twisty roads.", image:"https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=800&q=80", category:"street", year:2020, mileage:"18,500 km", engine:"250cc Single" },
+      { id:"6", name:"Heritage Cafe 350", price:4500, desc:"Retro olive-green cafe racer with timeless design. Hand-finished tank, spoke wheels.", image:"https://images.unsplash.com/photo-1558980394-4c7c9299fe96?w=800&q=80", category:"classic", year:2021, mileage:"8,200 km", engine:"350cc Single" },
+      { id:"7", name:"City Glide 150", price:1800, desc:"Silver commuter bike with unbeatable mileage. Practical, reliable, and perfect for daily rides.", image:"https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80", category:"commuter", year:2023, mileage:"4,500 km", engine:"150cc Single" },
+    ];
+
+    const categories = ["all","sport","cruiser","adventure","street","classic","commuter"];
+    const priceRanges = [{min:0,max:Infinity},{min:0,max:3000},{min:3000,max:6000},{min:6000,max:10000},{min:10000,max:Infinity}];
+    let currentCategory = "all", currentPriceIdx = 0, searchQuery = "";
+
+    const catContainer = document.getElementById('category-filters');
+    categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.textContent = cat === 'all' ? 'All' : cat.charAt(0).toUpperCase() + cat.slice(1);
+      btn.className = `filter-btn px-4 py-2 rounded-full text-sm font-medium capitalize ${cat === 'all' ? 'active' : 'bg-gray-100 text-gray-500 hover:bg-orange-50 hover:text-brand'}`;
+      btn.dataset.category = cat;
+      btn.addEventListener('click', () => {
+        currentCategory = cat;
+        document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.classList.add('bg-gray-100','text-gray-500'); });
+        btn.classList.add('active'); btn.classList.remove('bg-gray-100','text-gray-500');
+        renderBikes();
+      });
+      catContainer.appendChild(btn);
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderBikes(); });
+    document.getElementById('price-filter').addEventListener('change', e => { currentPriceIdx = parseInt(e.target.value); renderBikes(); });
+
+    function createBikeCard(bike, index) {
+      return `
+        <a href="product.html?id=${bike.id}" class="group block rounded-2xl overflow-hidden bg-white border border-gray-200 shadow-sm card-lift reveal visible" style="transition-delay:${index*0.05}s">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="${bike.image}" alt="${bike.name}" loading="lazy" class="w-full h-full object-cover img-zoom" />
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <span class="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold bg-brand text-white capitalize tracking-wide shadow-lg">${bike.category}</span>
+            <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full text-sm font-bold bg-white/90 text-gray-900 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">View Details →</span>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="flex items-start justify-between">
+              <h3 class="font-['Outfit'] font-bold text-lg text-gray-900 group-hover:text-brand transition-colors duration-300">${bike.name}</h3>
+              <span class="font-['Outfit'] font-extrabold text-lg text-brand">$${bike.price.toLocaleString()}</span>
+            </div>
+            <p class="text-sm text-gray-500 line-clamp-2 leading-relaxed">${bike.desc}</p>
+            <div class="flex items-center gap-4 pt-3 text-xs text-gray-500 border-t border-gray-200">
+              <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-brand/60"></i>${bike.year}</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5 text-brand/60"></i>${bike.mileage}</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="fuel" class="w-3.5 h-3.5 text-brand/60"></i>${bike.engine}</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderBikes() {
+      const range = priceRanges[currentPriceIdx];
+      const filtered = bikes.filter(b =>
+        (currentCategory === 'all' || b.category === currentCategory) &&
+        b.price >= range.min && b.price < range.max &&
+        b.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+      const grid = document.getElementById('bikes-grid');
+      const empty = document.getElementById('empty-state');
+      document.getElementById('results-count').textContent = `Showing ${filtered.length} bike${filtered.length !== 1 ? 's' : ''}`;
+      if (filtered.length === 0) { grid.innerHTML = ''; empty.classList.remove('hidden'); }
+      else { empty.classList.add('hidden'); grid.innerHTML = filtered.map((b,i) => createBikeCard(b,i)).join(''); lucide.createIcons(); }
+    }
+
+    renderBikes();
+    lucide.createIcons();
+    document.getElementById('menu-toggle').addEventListener('click', () => { document.getElementById('mobile-menu').classList.toggle('hidden'); });
+    const observer = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, {threshold:0.1,rootMargin:'-50px'});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

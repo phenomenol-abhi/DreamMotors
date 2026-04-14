@@ -1,0 +1,60 @@
+{% extends "showroom/base.html" %}
+
+{% block title %}DreamMotors | Bike Collection{% endblock %}
+{% block meta_description %}Browse all DreamMotors listings with price, km driven, category, and other bike details.{% endblock %}
+
+{% block content %}
+<div class="pt-24 pb-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="reveal">
+      <span class="text-sm font-semibold text-brand uppercase tracking-widest">Browse</span>
+      <h1 class="font-heading text-4xl md:text-5xl font-extrabold text-gray-900 mt-2">Our Collection</h1>
+      <p class="text-gray-500 mt-2 text-lg">Search by bike name, filter by type, and compare price ranges.</p>
+    </div>
+
+    <form method="get" class="mt-8 space-y-5 reveal" style="transition-delay:0.1s">
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_220px_220px_auto] gap-4">
+        <div class="relative">
+          <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+          <input type="text" name="q" value="{{ query }}" placeholder="Search bikes, brands, or locations" class="w-full pl-11 pr-4 py-3 rounded-full border border-gray-200 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all">
+        </div>
+        <select name="category" class="px-4 py-3 rounded-full border border-gray-200 bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand/30 cursor-pointer">
+          <option value="">All categories</option>
+          {% for link in category_links %}
+            {% if link.value %}
+              <option value="{{ link.value }}" {% if link.selected %}selected{% endif %}>{{ link.label }}</option>
+            {% endif %}
+          {% endfor %}
+        </select>
+        <select name="price" class="px-4 py-3 rounded-full border border-gray-200 bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand/30 cursor-pointer">
+          {% for option in price_options %}
+            <option value="{{ option.value }}" {% if option.value == selected_price %}selected{% endif %}>{{ option.label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="px-6 py-3 rounded-full bg-brand text-white text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-brand/25">Apply Filters</button>
+      </div>
+    </form>
+
+    <div class="flex flex-wrap gap-3 mt-6">
+      {% for link in category_links %}
+        <a href="{{ link.url }}" class="filter-pill {% if link.selected %}active{% endif %}">{{ link.label }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="mt-6 text-sm text-gray-500">Showing {{ results_count }} bike{{ results_count|pluralize }}</div>
+
+    {% if bikes %}
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for bike in bikes %}
+          {% include "showroom/partials/bike_card.html" with bike=bike %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-20">
+        <p class="text-2xl font-heading font-bold text-gray-400">No bikes found</p>
+        <p class="text-gray-400 mt-2">Try changing your search or filter selection.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

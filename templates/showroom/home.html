@@ -1,0 +1,123 @@
+{% extends "showroom/base.html" %}
+
+{% block title %}DreamMotors | Premium Second-Hand Bikes{% endblock %}
+{% block meta_description %}Browse verified second-hand bikes at DreamMotors. Compare price, km driven, year, and specs before you visit the showroom.{% endblock %}
+
+{% block content %}
+<section class="relative min-h-screen flex items-center overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1920&q=80" alt="Motorcycle showroom" class="absolute inset-0 w-full h-full object-cover scale-105">
+  <div class="absolute inset-0 hero-gradient"></div>
+
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="particle absolute w-2 h-2 rounded-full bg-brand/30" style="left:20%;top:30%;animation-duration:3s"></div>
+    <div class="particle absolute w-1.5 h-1.5 rounded-full bg-orange-300/25" style="left:35%;top:40%;animation-duration:4s;animation-delay:0.5s"></div>
+    <div class="particle absolute w-1 h-1 rounded-full bg-white/30" style="left:50%;top:50%;animation-duration:5s;animation-delay:1s"></div>
+    <div class="particle absolute w-2.5 h-2.5 rounded-full bg-brand/20" style="left:65%;top:35%;animation-duration:3.5s;animation-delay:1.5s"></div>
+    <div class="particle absolute w-1.5 h-1.5 rounded-full bg-orange-200/20" style="left:80%;top:60%;animation-duration:4.5s;animation-delay:2s"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 relative z-10 py-24">
+    <div class="max-w-2xl space-y-8">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand/20 backdrop-blur-sm border border-brand/30">
+        <i data-lucide="sparkles" class="w-4 h-4 text-orange-300"></i>
+        <span class="text-sm font-medium text-white/90">Verified pre-owned motorcycles</span>
+      </div>
+
+      <h1 class="font-heading text-5xl md:text-7xl font-extrabold leading-[1.1] text-white">
+        Ride Your
+        <br>
+        <span class="gradient-text">Dream</span> Bike
+      </h1>
+      <p class="text-lg md:text-xl text-white/70 max-w-lg leading-relaxed">
+        DreamMotors helps riders compare used bikes with transparent pricing, km driven, condition notes, and dealer support before they book a visit.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href="{% url 'showroom:collection' %}" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand text-white font-semibold text-lg transition-all duration-300 hover:shadow-xl hover:shadow-brand/30 hover:scale-105 active:scale-95">
+          Explore Collection <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+        <a href="/admin/" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-white/20 text-white font-semibold text-lg transition-all duration-300 hover:bg-white/10 hover:border-white/40">
+          Open Admin Panel
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 max-w-xl">
+        <div class="rounded-2xl bg-white/10 border border-white/10 backdrop-blur-md p-4">
+          <p class="text-3xl font-heading font-extrabold text-white">{{ inventory_count }}+</p>
+          <p class="text-sm text-white/65 mt-1">Bikes in stock</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 backdrop-blur-md p-4">
+          <p class="text-3xl font-heading font-extrabold text-white">{{ category_count }}</p>
+          <p class="text-sm text-white/65 mt-1">Bike categories</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 backdrop-blur-md p-4 col-span-2 sm:col-span-1">
+          <p class="text-3xl font-heading font-extrabold text-white">6 mo.</p>
+          <p class="text-sm text-white/65 mt-1">Warranty support</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 bg-gray-50 relative overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-orange-100/60 rounded-full blur-3xl"></div>
+  <div class="max-w-7xl mx-auto px-6 relative">
+    <div class="text-center mb-16 reveal">
+      <span class="text-sm font-semibold text-brand uppercase tracking-widest">Why Choose Us</span>
+      <h2 class="font-heading text-4xl font-extrabold text-gray-900 mt-3">Why DreamMotors?</h2>
+      <p class="text-gray-500 mt-3 max-w-md mx-auto">A clean buying journey for riders who want trust, clarity, and the right machine.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="reveal text-center p-8 rounded-2xl border border-gray-200 bg-white hover:shadow-xl transition-all duration-500 group glow-border">
+        <div class="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-brand-bg text-brand mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+          <i data-lucide="shield-check" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-gray-900">Verified Bikes</h3>
+        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Every listing is presented with year, km driven, specs, and condition details.</p>
+      </div>
+      <div class="reveal text-center p-8 rounded-2xl border border-gray-200 bg-white hover:shadow-xl transition-all duration-500 group glow-border" style="transition-delay:0.15s">
+        <div class="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-brand-bg text-brand mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+          <i data-lucide="indian-rupee" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-gray-900">Transparent Pricing</h3>
+        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Customers can compare fair market pricing before they even visit the showroom.</p>
+      </div>
+      <div class="reveal text-center p-8 rounded-2xl border border-gray-200 bg-white hover:shadow-xl transition-all duration-500 group glow-border" style="transition-delay:0.3s">
+        <div class="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-brand-bg text-brand mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+          <i data-lucide="layout-dashboard" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-gray-900">Admin Managed</h3>
+        <p class="text-sm text-gray-500 mt-3 leading-relaxed">The Django admin lets your team add, edit, feature, and publish bikes without touching code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-end justify-between mb-12 reveal gap-6">
+      <div>
+        <span class="text-sm font-semibold text-brand uppercase tracking-widest">Our Selection</span>
+        <h2 class="font-heading text-4xl font-extrabold text-gray-900 mt-3">Featured Bikes</h2>
+        <p class="text-gray-500 mt-2">Highlighted directly from the Django admin.</p>
+      </div>
+      <a href="{% url 'showroom:collection' %}" class="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-sm font-medium text-gray-900 hover:border-brand hover:text-brand transition-all duration-300">
+        View all <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    {% if featured_bikes %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for bike in featured_bikes %}
+          {% include "showroom/partials/bike_card.html" with bike=bike %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="rounded-3xl border border-dashed border-gray-300 bg-gray-50 p-10 text-center">
+        <h3 class="font-heading text-2xl font-bold text-gray-900">No featured bikes yet</h3>
+        <p class="text-gray-500 mt-3">Create a bike in the admin and mark it as featured to show it here.</p>
+        <a href="/admin/" class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full bg-brand text-white font-semibold">Go to Admin <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

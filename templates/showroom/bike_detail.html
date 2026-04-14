@@ -1,0 +1,82 @@
+{% extends "showroom/base.html" %}
+
+{% block title %}{{ bike.brand }} {{ bike.title }} | DreamMotors{% endblock %}
+{% block meta_description %}View price, km driven, year, and ownership details for {{ bike.brand }} {{ bike.title }} at DreamMotors.{% endblock %}
+
+{% block content %}
+<div class="pt-24 pb-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <a href="{% url 'showroom:collection' %}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-8 group">
+      <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i> Back to Collection
+    </a>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div class="slide-left rounded-2xl overflow-hidden border border-gray-200 group shadow-xl shadow-gray-900/5">
+        <img src="{% if bike.image %}{{ bike.image.url }}{% elif bike.image_url %}{{ bike.image_url }}{% else %}https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1200&q=80{% endif %}" alt="{{ bike.brand }} {{ bike.title }}" class="w-full h-full object-cover img-zoom min-h-[420px]">
+      </div>
+      <div class="slide-right space-y-6" style="transition-delay:0.15s">
+        <div>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-brand-bg text-brand capitalize tracking-wide">{{ bike.get_category_display }}</span>
+          <p class="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-brand/80">{{ bike.brand }}</p>
+          <h1 class="font-heading text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">{{ bike.title }}</h1>
+          <p class="font-heading text-4xl font-extrabold text-brand mt-2">{{ bike.price_display }}</p>
+        </div>
+        <p class="text-gray-500 leading-relaxed text-lg">{{ bike.description }}</p>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-bg border border-orange-200/50">
+          <i data-lucide="shield-check" class="w-4 h-4 text-brand"></i>
+          <span class="text-sm font-medium text-orange-900">6-Month warranty and transfer support available</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="spec-card">
+            <i data-lucide="calendar" class="w-5 h-5 text-brand shrink-0"></i>
+            <div><div class="spec-label">Year</div><div class="spec-value">{{ bike.year }}</div></div>
+          </div>
+          <div class="spec-card">
+            <i data-lucide="gauge" class="w-5 h-5 text-brand shrink-0"></i>
+            <div><div class="spec-label">Km Driven</div><div class="spec-value">{{ bike.km_display }}</div></div>
+          </div>
+          <div class="spec-card">
+            <i data-lucide="fuel" class="w-5 h-5 text-brand shrink-0"></i>
+            <div><div class="spec-label">Fuel</div><div class="spec-value">{{ bike.get_fuel_type_display }}</div></div>
+          </div>
+          <div class="spec-card">
+            <i data-lucide="settings" class="w-5 h-5 text-brand shrink-0"></i>
+            <div><div class="spec-label">Engine</div><div class="spec-value">{{ bike.engine_display }}</div></div>
+          </div>
+          <div class="spec-card">
+            <i data-lucide="palette" class="w-5 h-5 text-brand shrink-0"></i>
+            <div><div class="spec-label">Color</div><div class="spec-value">{{ bike.color|default:"Not specified" }}</div></div>
+          </div>
+          <div class="spec-card">
+            <i data-lucide="user" class="w-5 h-5 text-brand shrink-0"></i>
+            <div><div class="spec-label">Ownership</div><div class="spec-value">{{ bike.ownership_display }}</div></div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+          <div class="flex items-center gap-3 text-sm text-gray-600">
+            <i data-lucide="map-pin" class="w-4 h-4 text-brand"></i>
+            <span>{{ bike.location|default:"Prayagraj showroom" }}</span>
+          </div>
+        </div>
+        <a href="tel:8299199600" class="w-full inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-brand text-white font-semibold text-lg transition-all duration-300 hover:shadow-xl hover:shadow-brand/30 hover:scale-[1.02] active:scale-95">
+          <i data-lucide="phone" class="w-5 h-5"></i> Contact Seller
+        </a>
+      </div>
+    </div>
+
+    {% if related_bikes %}
+      <div class="mt-24">
+        <div class="reveal">
+          <span class="text-sm font-semibold text-brand uppercase tracking-widest">You May Also Like</span>
+          <h2 class="font-heading text-3xl font-extrabold text-gray-900 mt-2 mb-10">Similar Bikes</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {% for bike in related_bikes %}
+            {% include "showroom/partials/bike_card.html" with bike=bike %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
